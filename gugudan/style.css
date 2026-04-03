@@ -1,0 +1,182 @@
+/* 전반적인 기본 스타일 설정 */
+:root {
+  --primary-font: 'Jua', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--primary-font);
+  /* 매우 요란하고 유치한 움직이는 배경 */
+  background: linear-gradient(45deg, #ff9a9e, #fecfef, #f6d365, #fda085, #84fab0, #8fd3f4);
+  background-size: 600% 600%;
+  animation: rainbow-bg 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+@keyframes rainbow-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.app-container {
+  width: 90%;
+  max-width: 800px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,192,203,0.5);
+  border: 5px solid #fff;
+  text-align: center;
+  /* 둥둥 떠다니는 컨테이너 효과 */
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 5px;
+  /* 텍스트 외곽선으로 만화 같은 느낌 주기 */
+  -webkit-text-stroke: 2px #fff;
+  text-shadow: 3px 3px 0 #ff6b6b, 6px 6px 0 #feca57;
+}
+
+.rainbow-text {
+  background-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+  -webkit-background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.blink-anim {
+  animation: blinker 2s linear infinite;
+}
+
+@keyframes blinker {
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #34495e;
+  margin-bottom: 25px;
+}
+
+.button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* 요란한 버튼 디자인 */
+.gugu-btn {
+  font-family: inherit;
+  font-size: 2rem;
+  border: none;
+  border-radius: 50%; /* 동그란 모양 */
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  color: white;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 15px 20px rgba(0,0,0,0.2);
+  transition: all 0.1s;
+  /* 젤리 효과 */
+}
+
+.gugu-btn:hover {
+  transform: translateY(-5px) scale(1.1) rotate(5deg);
+  box-shadow: 0 13px 0 rgba(0,0,0,0.2), 0 20px 25px rgba(0,0,0,0.3);
+  filter: brightness(1.2);
+}
+
+.gugu-btn:active {
+  transform: translateY(5px) scale(0.95);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.2), 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.board-container {
+  background: #fffdf5;
+  border: 5px dashed #ff9ff3;
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 350px;
+  position: relative;
+}
+
+#current-dan-title {
+  font-size: 2.5rem;
+  color: #5f27cd;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px #c8d6e5;
+  transition: all 0.3s;
+}
+
+.output-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 2rem;
+}
+
+.row-item {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.5);
+  animation: popIn 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  color: #222;
+}
+
+.row-item span.number {
+  color: #ff6b6b;
+  font-size: 2.2rem;
+}
+
+.row-item span.operator {
+  color: #10ac84;
+}
+
+.row-item span.result {
+  color: #2e86de;
+  font-weight: bold;
+  font-size: 2.5rem;
+  text-shadow: 1px 1px #ff9ff3;
+}
+
+@keyframes popIn {
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* 요란한 축하 애니메이션을 위한 클래스 */
+.celebrate-text {
+  animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}

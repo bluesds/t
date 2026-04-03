@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌈 신나는 마법의 구구단! 🦄</title>
+  
+  <!-- 눈에 띄는 귀여운 구글 폰트 (주아체) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <header>
+      <h1 class="rainbow-text blink-anim">🌈 신나는 마법의 구구단! 🦄</h1>
+      <p class="subtitle">알록달록 버튼을 눌러보세요!</p>
+    </header>
+
+    <main>
+      <div class="button-grid" id="button-container">
+        <!-- JS에서 버튼 동적 생성 -->
+      </div>
+
+      <div class="board-container">
+        <h2 id="current-dan-title">무슨 단을 외워볼까? 🤔</h2>
+        <div id="output-board" class="output-board">
+          <!-- 구구단 결과가 여기에 한 줄씩 뿅뿅 나타날 것입니다. -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 폭죽 효과를 위한 confetti 라이브러리 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
